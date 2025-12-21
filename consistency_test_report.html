@@ -1,0 +1,1662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Prediction Consistency Test Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #718096;
+            font-size: 1.2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .stat-card.fail {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+        
+        .stat-card.error {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .category-section {
+            margin-bottom: 40px;
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .results-table th {
+            background: #f7fafc;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .results-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .results-table tr:hover {
+            background: #f7fafc;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pass {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .status-fail {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+        
+        .status-error {
+            background: #fbb6ce;
+            color: #702459;
+        }
+        
+        .direction-up {
+            color: #38a169;
+            font-weight: bold;
+        }
+        
+        .direction-down {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+        
+        .targets-list {
+            font-size: 0.9rem;
+        }
+        
+        .target-item {
+            margin-bottom: 2px;
+        }
+        
+        .target-consistent {
+            color: #38a169;
+        }
+        
+        .target-inconsistent {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+        
+        .disagreement-info {
+            background: #fff5b4;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #744210;
+        }
+        
+        .error-details {
+            background: #fed7d7;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #742a2a;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+        }
+        
+        .timestamp {
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Stock Prediction Consistency Test Report</h1>
+            <div class="subtitle">Comprehensive analysis of prediction consistency across multiple stocks and intervals</div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">114</div>
+                <div class="stat-label">Total Tests</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-number">114</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-card fail">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat-card error">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Errors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100.0%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                📊 Us Tech (24 tests)
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Interval</th>
+                        <th>Status</th>
+                        <th>Direction</th>
+                        <th>Current Price</th>
+                        <th>Target Prices</th>
+                        <th>Confidence</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>AAPL</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$273.67</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $273.62 (-0.02%)</div><div class='target-item target-consistent'>moderate: $259.99 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>AAPL</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$273.67</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $271.48 (-0.80%)</div><div class='target-item target-consistent'>moderate: $259.99 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>AAPL</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$273.67</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $277.05 (+1.24%)</div><div class='target-item target-consistent'>moderate: $288.62 (+5.46%)</div><div class='target-item target-consistent'>aggressive: $319.15 (+16.62%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MSFT</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$486.06</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $485.18 (-0.18%)</div><div class='target-item target-consistent'>moderate: $461.76 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MSFT</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$485.92</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $484.89 (-0.21%)</div><div class='target-item target-consistent'>moderate: $461.62 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MSFT</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$485.92</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $493.47 (+1.55%)</div><div class='target-item target-consistent'>moderate: $511.94 (+5.36%)</div><div class='target-item target-consistent'>aggressive: $610.77 (+25.69%)</div></div></td>
+                        <td>78.1%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GOOGL</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$307.17</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $306.04 (-0.37%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GOOGL</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$307.16</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $306.68 (-0.16%)</div><div class='target-item target-consistent'>moderate: $291.80 (-5.00%)</div><div class='target-item target-consistent'>aggressive: $255.57 (-16.79%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GOOGL</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$307.16</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $320.44 (+4.32%)</div><div class='target-item target-consistent'>moderate: $328.62 (+6.98%)</div><div class='target-item target-consistent'>aggressive: $366.53 (+19.33%)</div></div></td>
+                        <td>87.3%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>AMZN</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$227.37</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $226.76 (-0.27%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>AMZN</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$227.35</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $225.11 (-0.99%)</div><div class='target-item target-consistent'>moderate: $215.98 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>AMZN</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$227.35</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $227.84 (+0.21%)</div><div class='target-item target-consistent'>moderate: $238.85 (+5.06%)</div><div class='target-item target-consistent'>aggressive: $264.91 (+16.52%)</div></div></td>
+                        <td>94.3%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TSLA</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$480.91</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $480.62 (-0.06%)</div><div class='target-item target-consistent'>moderate: $456.86 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TSLA</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$481.20</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $468.73 (-2.59%)</div><div class='target-item target-consistent'>moderate: $456.10 (-5.22%)</div><div class='target-item target-consistent'>aggressive: $406.85 (-15.45%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TSLA</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$481.20</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $495.28 (+2.93%)</div><div class='target-item target-consistent'>moderate: $507.20 (+5.40%)</div><div class='target-item target-consistent'>aggressive: $571.72 (+18.81%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>NVDA</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$180.99</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $180.81 (-0.10%)</div><div class='target-item target-consistent'>moderate: $168.08 (-7.13%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>NVDA</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$180.99</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $180.24 (-0.42%)</div><div class='target-item target-consistent'>moderate: $169.50 (-6.35%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>NVDA</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$180.99</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $177.22 (-2.08%)</div><div class='target-item target-consistent'>moderate: $169.54 (-6.33%)</div><div class='target-item target-consistent'>aggressive: $149.39 (-17.46%)</div></div></td>
+                        <td>52.6%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>META</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$658.79</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $658.36 (-0.07%)</div><div class='target-item target-consistent'>moderate: $625.85 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>META</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$658.77</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $649.64 (-1.39%)</div><div class='target-item target-consistent'>moderate: $625.83 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>META</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$658.77</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $661.17 (+0.37%)</div><div class='target-item target-consistent'>moderate: $701.62 (+6.51%)</div><div class='target-item target-consistent'>aggressive: $791.51 (+20.15%)</div></div></td>
+                        <td>82.4%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>NFLX</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$94.41</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $94.25 (-0.17%)</div><div class='target-item target-consistent'>moderate: $89.69 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>NFLX</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$94.39</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $93.32 (-1.13%)</div><div class='target-item target-consistent'>moderate: $88.21 (-6.55%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>NFLX</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$94.39</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $98.27 (+4.11%)</div><div class='target-item target-consistent'>moderate: $99.87 (+5.81%)</div><div class='target-item target-consistent'>aggressive: $109.62 (+16.13%)</div></div></td>
+                        <td>90.2%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                📊 Us Finance (18 tests)
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Interval</th>
+                        <th>Status</th>
+                        <th>Direction</th>
+                        <th>Current Price</th>
+                        <th>Target Prices</th>
+                        <th>Confidence</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>JPM</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$317.11</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $317.01 (-0.03%)</div></div></td>
+                        <td>75.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>JPM</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$317.21</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $315.25 (-0.62%)</div><div class='target-item target-consistent'>moderate: $301.35 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>JPM</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$317.21</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $322.25 (+1.59%)</div><div class='target-item target-consistent'>moderate: $333.80 (+5.23%)</div><div class='target-item target-consistent'>aggressive: $398.69 (+25.69%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BAC</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$55.24</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $55.18 (-0.10%)</div><div class='target-item target-consistent'>moderate: $52.48 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BAC</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$55.27</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $54.80 (-0.84%)</div><div class='target-item target-consistent'>moderate: $52.51 (-5.00%)</div></div></td>
+                        <td>92.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BAC</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$55.27</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $56.07 (+1.45%)</div><div class='target-item target-consistent'>moderate: $58.17 (+5.24%)</div><div class='target-item target-consistent'>aggressive: $70.62 (+27.77%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>WFC</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$92.99</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $92.72 (-0.29%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>WFC</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$93.01</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $91.89 (-1.20%)</div><div class='target-item target-consistent'>moderate: $88.19 (-5.18%)</div></div></td>
+                        <td>87.3%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>WFC</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$93.01</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $93.16 (+0.16%)</div><div class='target-item target-consistent'>moderate: $97.98 (+5.35%)</div><div class='target-item target-consistent'>aggressive: $117.00 (+25.80%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$892.91</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $888.59 (-0.48%)</div><div class='target-item target-consistent'>moderate: $848.26 (-5.00%)</div></div></td>
+                        <td>71.3%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$893.48</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $880.68 (-1.43%)</div><div class='target-item target-consistent'>moderate: $848.81 (-5.00%)</div><div class='target-item target-consistent'>aggressive: $726.31 (-18.71%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$893.48</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $917.45 (+2.68%)</div><div class='target-item target-consistent'>moderate: $941.42 (+5.37%)</div><div class='target-item target-consistent'>aggressive: $1051.39 (+17.67%)</div></div></td>
+                        <td>90.8%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$176.99</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $176.43 (-0.32%)</div><div class='target-item target-consistent'>moderate: $168.14 (-5.00%)</div></div></td>
+                        <td>75.6%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$176.98</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $174.80 (-1.23%)</div><div class='target-item target-consistent'>moderate: $167.23 (-5.51%)</div></div></td>
+                        <td>94.8%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$176.98</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $180.31 (+1.88%)</div><div class='target-item target-consistent'>moderate: $187.17 (+5.76%)</div><div class='target-item target-consistent'>aggressive: $206.35 (+16.60%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$114.87</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $114.41 (-0.40%)</div><div class='target-item target-consistent'>moderate: $108.91 (-5.19%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$114.86</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $113.72 (-1.00%)</div><div class='target-item target-consistent'>moderate: $109.12 (-5.00%)</div><div class='target-item target-consistent'>aggressive: $92.81 (-19.19%)</div></div></td>
+                        <td>90.9%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$114.86</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $115.61 (+0.65%)</div><div class='target-item target-consistent'>moderate: $121.16 (+5.49%)</div><div class='target-item target-consistent'>aggressive: $132.26 (+15.15%)</div></div></td>
+                        <td>94.1%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                📊 Us Healthcare (15 tests)
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Interval</th>
+                        <th>Status</th>
+                        <th>Direction</th>
+                        <th>Current Price</th>
+                        <th>Target Prices</th>
+                        <th>Confidence</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>JNJ</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$206.43</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $205.70 (-0.35%)</div><div class='target-item target-consistent'>moderate: $185.79 (-10.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>JNJ</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$206.37</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $206.36 (-0.00%)</div><div class='target-item target-consistent'>moderate: $195.60 (-5.22%)</div></div></td>
+                        <td>90.7%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>JNJ</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$206.37</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $211.31 (+2.39%)</div><div class='target-item target-consistent'>moderate: $221.58 (+7.37%)</div><div class='target-item target-consistent'>aggressive: $263.82 (+27.84%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>PFE</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$25.19</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $25.19 (-0.04%)</div><div class='target-item target-consistent'>moderate: $23.94 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>PFE</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$25.19</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $25.13 (-0.24%)</div><div class='target-item target-consistent'>moderate: $23.93 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>PFE</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$25.19</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $25.66 (+1.86%)</div><div class='target-item target-consistent'>moderate: $26.57 (+5.49%)</div><div class='target-item target-consistent'>aggressive: $29.22 (+15.99%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>UNH</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$327.41</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $325.11 (-0.70%)</div><div class='target-item target-consistent'>moderate: $311.04 (-5.00%)</div></div></td>
+                        <td>74.8%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>UNH</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$327.42</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $321.96 (-1.67%)</div><div class='target-item target-consistent'>moderate: $311.05 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>UNH</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$327.42</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $332.52 (+1.56%)</div><div class='target-item target-consistent'>moderate: $347.34 (+6.08%)</div><div class='target-item target-consistent'>aggressive: $378.46 (+15.59%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ABBV</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$226.72</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $226.27 (-0.20%)</div></div></td>
+                        <td>73.6%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ABBV</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$226.82</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $226.56 (-0.12%)</div><div class='target-item target-consistent'>moderate: $215.48 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ABBV</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$226.82</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $232.95 (+2.70%)</div><div class='target-item target-consistent'>moderate: $239.07 (+5.40%)</div><div class='target-item target-consistent'>aggressive: $265.56 (+17.08%)</div></div></td>
+                        <td>69.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MRK</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$101.09</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $100.92 (-0.17%)</div><div class='target-item target-consistent'>moderate: $96.04 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MRK</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$101.09</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $99.92 (-1.15%)</div><div class='target-item target-consistent'>moderate: $96.04 (-5.00%)</div></div></td>
+                        <td>86.7%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>MRK</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$101.09</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $103.80 (+2.68%)</div><div class='target-item target-consistent'>moderate: $110.39 (+9.20%)</div><div class='target-item target-consistent'>aggressive: $121.88 (+20.57%)</div></div></td>
+                        <td>92.2%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                📊 Crypto (15 tests)
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Interval</th>
+                        <th>Status</th>
+                        <th>Direction</th>
+                        <th>Current Price</th>
+                        <th>Target Prices</th>
+                        <th>Confidence</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>BTC-USD</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$88114.23</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $88082.62 (-0.04%)</div><div class='target-item target-consistent'>moderate: $79302.80 (-10.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BTC-USD</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$88103.38</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $87799.56 (-0.34%)</div><div class='target-item target-consistent'>moderate: $83698.21 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BTC-USD</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$88175.18</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $85513.62 (-3.02%)</div><div class='target-item target-consistent'>moderate: $83649.71 (-5.13%)</div><div class='target-item target-consistent'>aggressive: $74436.68 (-15.58%)</div></div></td>
+                        <td>82.9%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ETH-USD</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$2977.44</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $2975.42 (-0.07%)</div><div class='target-item target-consistent'>moderate: $2679.69 (-10.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ETH-USD</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$2977.97</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $2930.65 (-1.59%)</div><div class='target-item target-consistent'>moderate: $2829.07 (-5.00%)</div><div class='target-item target-consistent'>aggressive: $2462.32 (-17.32%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ETH-USD</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$3060.59</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>moderate: $2907.56 (-5.00%)</div><div class='target-item target-consistent'>aggressive: $2532.20 (-17.26%)</div></div></td>
+                        <td>73.9%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BCH-USD</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$596.14</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $593.89 (-0.38%)</div><div class='target-item target-consistent'>moderate: $566.33 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BCH-USD</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$624.42</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $599.33 (-4.02%)</div><div class='target-item target-consistent'>moderate: $587.51 (-5.91%)</div><div class='target-item target-consistent'>aggressive: $520.35 (-16.67%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>BCH-USD</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$558.48</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $574.06 (+2.79%)</div><div class='target-item target-consistent'>moderate: $604.06 (+8.16%)</div><div class='target-item target-consistent'>aggressive: $649.65 (+16.32%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>LTC-USD</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$76.76</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $76.72 (-0.05%)</div><div class='target-item target-consistent'>moderate: $72.92 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>LTC-USD</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$77.50</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $75.01 (-3.22%)</div><div class='target-item target-consistent'>moderate: $72.46 (-6.51%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>LTC-USD</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$78.98</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $82.93 (+5.00%)</div><div class='target-item target-consistent'>moderate: $85.33 (+8.04%)</div><div class='target-item target-consistent'>aggressive: $91.67 (+16.07%)</div></div></td>
+                        <td>73.1%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>XRP-USD</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1.93</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1.92 (-0.40%)</div><div class='target-item target-consistent'>moderate: $1.83 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>XRP-USD</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1.91</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1.85 (-3.22%)</div><div class='target-item target-consistent'>moderate: $1.78 (-6.43%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>XRP-USD</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$1.98</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $2.08 (+5.00%)</div><div class='target-item target-consistent'>moderate: $2.11 (+6.45%)</div><div class='target-item target-consistent'>aggressive: $2.30 (+16.17%)</div></div></td>
+                        <td>58.6%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                📊 Indian Stocks (18 tests)
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Interval</th>
+                        <th>Status</th>
+                        <th>Direction</th>
+                        <th>Current Price</th>
+                        <th>Target Prices</th>
+                        <th>Confidence</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>RELIANCE.NS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1564.90</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1562.35 (-0.16%)</div></div></td>
+                        <td>70.9%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>RELIANCE.NS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1565.10</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1553.18 (-0.76%)</div><div class='target-item target-consistent'>moderate: $1486.84 (-5.00%)</div></div></td>
+                        <td>90.4%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>RELIANCE.NS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$1565.10</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1581.30 (+1.04%)</div><div class='target-item target-consistent'>moderate: $1680.78 (+7.39%)</div><div class='target-item target-consistent'>aggressive: $1872.31 (+19.63%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TCS.NS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$3285.00</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $3279.03 (-0.18%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TCS.NS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$3282.00</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $3254.36 (-0.84%)</div><div class='target-item target-consistent'>moderate: $3117.90 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>TCS.NS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$3282.00</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $3285.40 (+0.10%)</div><div class='target-item target-consistent'>moderate: $3469.80 (+5.72%)</div><div class='target-item target-consistent'>aggressive: $4177.63 (+27.29%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>INFY.NS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1636.00</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1635.91 (-0.01%)</div><div class='target-item target-consistent'>moderate: $1554.20 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>INFY.NS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1638.70</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1624.75 (-0.85%)</div><div class='target-item target-consistent'>moderate: $1556.76 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>INFY.NS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$1638.70</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1692.58 (+3.29%)</div><div class='target-item target-consistent'>moderate: $1746.47 (+6.58%)</div><div class='target-item target-consistent'>aggressive: $1925.81 (+17.52%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>HDFCBANK.NS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$985.20</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $984.26 (-0.10%)</div><div class='target-item target-consistent'>moderate: $935.94 (-5.00%)</div></div></td>
+                        <td>70.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>HDFCBANK.NS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$985.50</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $985.30 (-0.02%)</div><div class='target-item target-consistent'>moderate: $936.22 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>HDFCBANK.NS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$985.50</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $999.98 (+1.47%)</div><div class='target-item target-consistent'>moderate: $1036.13 (+5.14%)</div><div class='target-item target-consistent'>aggressive: $1155.95 (+17.30%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ICICIBANK.NS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1354.30</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1353.49 (-0.06%)</div><div class='target-item target-consistent'>moderate: $1218.87 (-10.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ICICIBANK.NS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$1354.10</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1352.80 (-0.10%)</div><div class='target-item target-consistent'>moderate: $1218.69 (-10.00%)</div></div></td>
+                        <td>93.3%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ICICIBANK.NS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$1354.10</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $1362.49 (+0.62%)</div><div class='target-item target-consistent'>moderate: $1432.80 (+5.81%)</div><div class='target-item target-consistent'>aggressive: $1573.27 (+16.19%)</div></div></td>
+                        <td>73.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ITC.NS</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$400.95</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $400.95 (-0.00%)</div><div class='target-item target-consistent'>moderate: $380.90 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ITC.NS</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$401.05</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $400.10 (-0.24%)</div></div></td>
+                        <td>94.4%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>ITC.NS</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$401.05</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $406.89 (+1.46%)</div><div class='target-item target-consistent'>moderate: $425.26 (+6.04%)</div><div class='target-item target-consistent'>aggressive: $475.55 (+18.58%)</div></div></td>
+                        <td>84.8%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                📊 Commodities (12 tests)
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Interval</th>
+                        <th>Status</th>
+                        <th>Direction</th>
+                        <th>Current Price</th>
+                        <th>Target Prices</th>
+                        <th>Confidence</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>GLD</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$399.02</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $398.97 (-0.01%)</div><div class='target-item target-consistent'>moderate: $379.07 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GLD</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$399.02</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $396.74 (-0.57%)</div><div class='target-item target-consistent'>moderate: $379.07 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>GLD</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$399.02</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $403.30 (+1.07%)</div><div class='target-item target-consistent'>moderate: $437.93 (+9.75%)</div><div class='target-item target-consistent'>aggressive: $502.95 (+26.05%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>SLV</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$60.95</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $60.60 (-0.57%)</div><div class='target-item target-consistent'>moderate: $57.90 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>SLV</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$60.93</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $59.43 (-2.46%)</div><div class='target-item target-consistent'>moderate: $57.88 (-5.00%)</div><div class='target-item target-consistent'>aggressive: $51.43 (-15.59%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>SLV</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$60.93</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $61.16 (+0.38%)</div><div class='target-item target-consistent'>moderate: $65.63 (+7.71%)</div><div class='target-item target-consistent'>aggressive: $70.57 (+15.82%)</div></div></td>
+                        <td>80.7%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>USO</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$68.02</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $67.89 (-0.20%)</div><div class='target-item target-consistent'>moderate: $64.62 (-5.00%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>USO</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$68.03</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $67.76 (-0.40%)</div><div class='target-item target-consistent'>moderate: $64.63 (-5.00%)</div></div></td>
+                        <td>90.8%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>USO</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$68.03</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $69.88 (+2.72%)</div><div class='target-item target-consistent'>moderate: $71.48 (+5.08%)</div><div class='target-item target-consistent'>aggressive: $78.43 (+15.29%)</div></div></td>
+                        <td>91.3%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>UNG</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$12.19</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $12.12 (-0.60%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>UNG</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$12.19</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $12.18 (-0.08%)</div><div class='target-item target-consistent'>moderate: $11.55 (-5.25%)</div><div class='target-item target-consistent'>aggressive: $10.07 (-17.41%)</div></div></td>
+                        <td>91.3%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>UNG</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$12.19</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $12.80 (+5.00%)</div><div class='target-item target-consistent'>moderate: $13.07 (+7.18%)</div><div class='target-item target-consistent'>aggressive: $14.07 (+15.42%)</div></div></td>
+                        <td>88.4%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                📊 Indices (12 tests)
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Interval</th>
+                        <th>Status</th>
+                        <th>Direction</th>
+                        <th>Current Price</th>
+                        <th>Target Prices</th>
+                        <th>Confidence</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>SPY</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$680.59</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $680.22 (-0.05%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>SPY</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$680.59</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $678.53 (-0.30%)</div><div class='target-item target-consistent'>moderate: $612.53 (-10.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>SPY</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$680.59</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $687.67 (+1.04%)</div><div class='target-item target-consistent'>moderate: $725.16 (+6.55%)</div><div class='target-item target-consistent'>aggressive: $817.47 (+20.11%)</div></div></td>
+                        <td>93.8%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>QQQ</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$617.24</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $616.53 (-0.11%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>QQQ</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$617.05</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $615.69 (-0.22%)</div><div class='target-item target-consistent'>moderate: $555.34 (-10.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>QQQ</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$617.05</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $630.31 (+2.15%)</div><div class='target-item target-consistent'>moderate: $655.43 (+6.22%)</div><div class='target-item target-consistent'>aggressive: $782.57 (+26.82%)</div></div></td>
+                        <td>86.9%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>IWM</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$250.77</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $250.70 (-0.03%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>IWM</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$250.79</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $250.45 (-0.14%)</div><div class='target-item target-consistent'>moderate: $238.25 (-5.00%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>IWM</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$250.79</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $251.93 (+0.45%)</div><div class='target-item target-consistent'>moderate: $265.53 (+5.88%)</div><div class='target-item target-consistent'>aggressive: $311.19 (+24.08%)</div></div></td>
+                        <td>86.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>DIA</strong></td>
+                        <td>1h</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$481.18</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $480.33 (-0.18%)</div></div></td>
+                        <td>76.5%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>DIA</strong></td>
+                        <td>1d</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-down">DOWN</span></td>
+                        <td>$481.15</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $480.16 (-0.21%)</div><div class='target-item target-consistent'>moderate: $456.14 (-5.20%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>DIA</strong></td>
+                        <td>1wk</td>
+                        <td><span class="status-badge status-pass">PASS</span></td>
+                        <td><span class="direction-up">UP</span></td>
+                        <td>$481.15</td>
+                        <td><div class='targets-list'><div class='target-item target-consistent'>conservative: $482.74 (+0.33%)</div><div class='target-item target-consistent'>moderate: $511.76 (+6.36%)</div><div class='target-item target-consistent'>aggressive: $566.80 (+17.80%)</div></div></td>
+                        <td>95.0%</td>
+                        <td>✅ All targets consistent</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <div>🎯 Stock Prediction Consistency Test Suite</div>
+            <div class="timestamp">Generated on 2025-12-20 22:55:57</div>
+            <div class="timestamp">API Endpoint: http://localhost:8000</div>
+        </div>
+    </div>
+</body>
+</html>
