@@ -1,4 +1,4 @@
-// File: /Users/kokumar2402/Documents/pricepredict/frontend/app/layout.tsx
+// File: /Users/kokumar2402/Documents/predict/pricepredict/frontend/app/layout.tsx
 import * as entry from '../../../app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

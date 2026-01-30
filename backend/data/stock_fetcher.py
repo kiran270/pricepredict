@@ -37,7 +37,10 @@ class StockDataFetcher:
     
     def _get_cache_key(self, symbol: str, period: str, interval: str = "1d") -> str:
         """Generate cache key for symbol, period, and interval with minute-level precision"""
-        if interval == "1h":
+        if interval in ["5m", "15m"]:
+            # For sub-hourly data, cache per 1-minute window to catch new candles quickly
+            cache_time = datetime.now().strftime('%Y%m%d_%H_%M')
+        elif interval == "1h":
             # For hourly data, cache per 5-minute window to catch new candles quickly
             cache_time = datetime.now().strftime('%Y%m%d_%H_%M')[:-1] + '0'  # Round to 10-minute intervals
         elif interval == "1d":
@@ -153,33 +156,17 @@ class StockDataFetcher:
             
             # More intelligent filtering based on data freshness
             if region == 'CRYPTO':
-                # For crypto (24/7 markets), be more conservative about removing recent candles
-                # Only remove if the candle is less than 2 minutes old (very likely incomplete)
+                # For crypto (24/7 markets), always include current candle for real-time predictions
                 if last_data_date == current_date:
-                    last_data_time = data_copy['Date'].iloc[-1]
-                    time_since_last_candle = current_market_time.replace(tzinfo=None) - last_data_time.replace(tzinfo=None)
-                    
-                    if time_since_last_candle.total_seconds() < 120:  # 2 minutes for crypto
-                        data_copy = data_copy.iloc[:-1]
-                        logger.info(f"Crypto market {symbol}. Removed very recent incomplete candle (age: {time_since_last_candle})")
-                    else:
-                        logger.info(f"Crypto market {symbol}. Using all data including recent completed candles")
+                    logger.info(f"Crypto market {symbol}. Using all data including current candle for real-time prediction")
                 else:
                     logger.info(f"Crypto market {symbol}. Last data from {last_data_date}, using all data")
             elif is_trading_hours:
-                # During market hours: only exclude if last data is from today and very recent
-                # This allows us to use completed candles from earlier today
+                # During market hours: always include current candle for real-time predictions
+                # This gives us the most up-to-date market information
                 if last_data_date == current_date:
-                    # Check if the last candle is likely incomplete (very recent)
-                    last_data_time = data_copy['Date'].iloc[-1]
-                    time_since_last_candle = current_market_time.replace(tzinfo=None) - last_data_time.replace(tzinfo=None)
-                    
-                    # If last candle is less than 5 minutes old, it might be incomplete
-                    if time_since_last_candle.total_seconds() < 300:  # 5 minutes
-                        data_copy = data_copy.iloc[:-1]  # Remove only the last incomplete candle
-                        logger.info(f"Market open for {symbol}. Removed last incomplete candle (age: {time_since_last_candle})")
-                    else:
-                        logger.info(f"Market open for {symbol}. Using all data including completed candles from today")
+                    # Always use all data including the current incomplete candle
+                    logger.info(f"Market open for {symbol}. Using all data including current incomplete candle for real-time prediction")
                 else:
                     logger.info(f"Market open for {symbol}. Last data from {last_data_date}, using all data")
             else:
@@ -244,26 +231,41 @@ class StockDataFetcher:
         Synchronous data fetching for executor with order flow proxies
         """
         try:
-            logger.info(f"Fetching fresh data from Yahoo Finance for {symbol}")
+            # Determine timeout based on symbol type
+            timeout_seconds = 15 if "=X" in symbol else 10  # Longer timeout for forex
+            
+            logger.info(f"Fetching fresh data from Yahoo Finance for {symbol} (timeout: {timeout_seconds}s)")
             ticker = yf.Ticker(symbol)
             
             # Get historical data with timeout and interval
-            hist = ticker.history(period=period, interval=interval, timeout=10)
+            hist = ticker.history(period=period, interval=interval, timeout=timeout_seconds)
             
             if hist.empty:
-                # Try with different suffixes for Indian stocks
-                indian_suffixes = [".NS", ".BO"]
-                for suffix in indian_suffixes:
-                    try:
-                        ticker = yf.Ticker(f"{symbol}{suffix}")
-                        hist = ticker.history(period=period, interval=interval, timeout=10)
-                        if not hist.empty:
-                            break
-                    except:
-                        continue
+                # Only try suffixes for symbols that don't already have them
+                # Skip suffix attempts for forex (=X), crypto (-USD), and symbols with existing suffixes
+                if not any(suffix in symbol for suffix in ["=X", "-USD", ".NS", ".BO", "^"]):
+                    logger.info(f"No data for {symbol}, trying Indian suffixes...")
+                    # Try with different suffixes for Indian stocks
+                    indian_suffixes = [".NS", ".BO"]
+                    for suffix in indian_suffixes:
+                        try:
+                            logger.info(f"Trying {symbol}{suffix}")
+                            ticker = yf.Ticker(f"{symbol}{suffix}")
+                            hist = ticker.history(period=period, interval=interval, timeout=timeout_seconds)
+                            if not hist.empty:
+                                logger.info(f"Success with {symbol}{suffix}")
+                                break
+                        except Exception as e:
+                            logger.warning(f"Failed to fetch {symbol}{suffix}: {str(e)}")
+                            continue
+                else:
+                    logger.info(f"Skipping suffix attempts for {symbol} (forex/crypto/index symbol)")
             
             if hist.empty:
+                logger.error(f"No data found for symbol: {symbol} after all attempts")
                 raise ValueError(f"No data found for symbol: {symbol}")
+            
+            logger.info(f"Successfully fetched {len(hist)} records for {symbol}")
             
             # Optimize data processing
             hist = hist.reset_index()

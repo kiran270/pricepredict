@@ -1,0 +1,1143 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nifty 50 Technical Analysis & 1-Week Predictions</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                max-width: 1600px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                overflow: hidden;
+            }
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 30px;
+                text-align: center;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 2.5em;
+                font-weight: 300;
+            }
+            .header p {
+                margin: 10px 0 0 0;
+                opacity: 0.9;
+                font-size: 1.1em;
+            }
+            .summary {
+                padding: 20px 30px;
+                background: #f8f9fa;
+                border-bottom: 1px solid #e9ecef;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .stat-card {
+                text-align: center;
+                padding: 15px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                min-width: 120px;
+            }
+            .stat-number {
+                font-size: 2em;
+                font-weight: bold;
+                color: #667eea;
+            }
+            .stat-label {
+                color: #666;
+                font-size: 0.9em;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 0;
+            }
+            th, td {
+                padding: 10px 6px;
+                text-align: left;
+                border-bottom: 1px solid #e9ecef;
+                font-size: 0.9em;
+            }
+            th {
+                background-color: #f8f9fa;
+                font-weight: 600;
+                color: #495057;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+            }
+            tr:hover {
+                background-color: #f8f9fa;
+            }
+            .symbol {
+                font-weight: bold;
+                color: #495057;
+            }
+            .price {
+                font-weight: 600;
+            }
+            .positive {
+                color: #28a745;
+            }
+            .negative {
+                color: #dc3545;
+            }
+            .signal {
+                padding: 4px 8px;
+                border-radius: 4px;
+                font-size: 0.8em;
+                font-weight: 600;
+                text-align: center;
+            }
+            .strong-buy {
+                background-color: #d4edda;
+                color: #155724;
+            }
+            .buy {
+                background-color: #d1ecf1;
+                color: #0c5460;
+            }
+            .hold {
+                background-color: #fff3cd;
+                color: #856404;
+            }
+            .sell {
+                background-color: #f8d7da;
+                color: #721c24;
+            }
+            .strong-sell {
+                background-color: #f5c6cb;
+                color: #491217;
+            }
+            .score {
+                font-weight: bold;
+                font-size: 1.1em;
+            }
+            .score-high {
+                color: #28a745;
+            }
+            .score-medium {
+                color: #ffc107;
+            }
+            .score-low {
+                color: #dc3545;
+            }
+            .table-container {
+                overflow-x: auto;
+                max-height: 600px;
+                overflow-y: auto;
+            }
+            .footer {
+                padding: 20px 30px;
+                background: #f8f9fa;
+                text-align: center;
+                color: #666;
+                font-size: 0.9em;
+            }
+            @media (max-width: 768px) {
+                .container {
+                    margin: 10px;
+                }
+                .header {
+                    padding: 20px;
+                }
+                .header h1 {
+                    font-size: 2em;
+                }
+                th, td {
+                    padding: 6px 4px;
+                    font-size: 0.8em;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Nifty 50 Technical Analysis & 1-Week Predictions</h1>
+                <p>Generated on December 26, 2025 at 09:37 AM</p>
+            </div>
+            
+            <div class="summary">
+                <div class="summary-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-number">50</div>
+                        <div class="stat-label">Total Stocks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">38</div>
+                        <div class="stat-label">Buy Signals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Hold Signals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Sell Signals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50</div>
+                        <div class="stat-label">Positive Predictions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">70.0</div>
+                        <div class="stat-label">Avg Score</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Symbol</th>
+                            <th>Price (₹)</th>
+                            <th>1D Change (%)</th>
+                            <th>5D Change (%)</th>
+                            <th>1W Prediction (₹)</th>
+                            <th>1W Change (%)</th>
+                            <th>Confidence (%)</th>
+                            <th>Technical Score</th>
+                            <th>Signal</th>
+                            <th>RSI</th>
+                            <th>MACD</th>
+                            <th>BB Position</th>
+                            <th>ADX</th>
+                            <th>Volume Ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr>
+                            <td>1</td>
+                            <td class="symbol">WIPRO</td>
+                            <td class="price">₹267.10</td>
+                            <td class="negative">-0.36%</td>
+                            <td class="positive">+1.23%</td>
+                            <td class="price">₹314.08</td>
+                            <td class="positive">+17.48%</td>
+                            <td>83.5%</td>
+                            <td class="score score-high">90</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>65.4</td>
+                            <td>+0.511</td>
+                            <td>76.6%</td>
+                            <td>40.3</td>
+                            <td>0.04x</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td class="symbol">NTPC</td>
+                            <td class="price">₹323.00</td>
+                            <td class="positive">+0.14%</td>
+                            <td class="positive">+1.41%</td>
+                            <td class="price">₹374.74</td>
+                            <td class="positive">+15.96%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">90</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>47.6</td>
+                            <td>+0.457</td>
+                            <td>52.9%</td>
+                            <td>30.9</td>
+                            <td>0.12x</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td class="symbol">POWERGRID</td>
+                            <td class="price">₹268.25</td>
+                            <td class="positive">+0.07%</td>
+                            <td class="positive">+3.99%</td>
+                            <td class="price">₹312.89</td>
+                            <td class="positive">+16.45%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">90</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>51.2</td>
+                            <td>+0.973</td>
+                            <td>70.2%</td>
+                            <td>33.9</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td class="symbol">ADANIENT</td>
+                            <td class="price">₹2245.00</td>
+                            <td class="positive">+1.00%</td>
+                            <td class="positive">+0.70%</td>
+                            <td class="price">₹2592.97</td>
+                            <td class="positive">+15.45%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">90</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>44.3</td>
+                            <td>+6.501</td>
+                            <td>50.2%</td>
+                            <td>27.2</td>
+                            <td>0.11x</td>
+                        </tr>
+
+                        <tr>
+                            <td>5</td>
+                            <td class="symbol">APOLLOHOSP</td>
+                            <td class="price">₹7193.50</td>
+                            <td class="positive">+0.30%</td>
+                            <td class="positive">+3.97%</td>
+                            <td class="price">₹7676.31</td>
+                            <td class="positive">+6.74%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">90</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>49.8</td>
+                            <td>+33.682</td>
+                            <td>68.6%</td>
+                            <td>55.3</td>
+                            <td>0.13x</td>
+                        </tr>
+
+                        <tr>
+                            <td>6</td>
+                            <td class="symbol">BPCL</td>
+                            <td class="price">₹365.55</td>
+                            <td class="negative">-0.10%</td>
+                            <td class="positive">+0.61%</td>
+                            <td class="price">₹435.13</td>
+                            <td class="positive">+18.95%</td>
+                            <td>70.9%</td>
+                            <td class="score score-high">90</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>53.7</td>
+                            <td>+0.353</td>
+                            <td>66.7%</td>
+                            <td>26.6</td>
+                            <td>0.07x</td>
+                        </tr>
+
+                        <tr>
+                            <td>7</td>
+                            <td class="symbol">TATAMOTORS</td>
+                            <td class="price">₹359.20</td>
+                            <td class="negative">-1.11%</td>
+                            <td class="positive">+3.71%</td>
+                            <td class="price">₹420.60</td>
+                            <td class="positive">+17.09%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">90</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>48.6</td>
+                            <td>+3.385</td>
+                            <td>74.0%</td>
+                            <td>42.5</td>
+                            <td>0.74x</td>
+                        </tr>
+
+                        <tr>
+                            <td>8</td>
+                            <td class="symbol">RELIANCE</td>
+                            <td class="price">₹1558.00</td>
+                            <td class="negative">-0.01%</td>
+                            <td class="positive">+0.88%</td>
+                            <td class="price">₹1792.07</td>
+                            <td class="positive">+15.13%</td>
+                            <td>88.2%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>56.6</td>
+                            <td>-0.292</td>
+                            <td>63.6%</td>
+                            <td>25.3</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>9</td>
+                            <td class="symbol">TCS</td>
+                            <td class="price">₹3306.70</td>
+                            <td class="negative">-0.37%</td>
+                            <td class="positive">+0.79%</td>
+                            <td class="price">₹3760.70</td>
+                            <td class="positive">+13.71%</td>
+                            <td>70.5%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>67.9</td>
+                            <td>+6.736</td>
+                            <td>83.3%</td>
+                            <td>37.6</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>10</td>
+                            <td class="symbol">INFY</td>
+                            <td class="price">₹1665.50</td>
+                            <td class="positive">+0.13%</td>
+                            <td class="positive">+2.38%</td>
+                            <td class="price">₹1960.01</td>
+                            <td class="positive">+17.68%</td>
+                            <td>84.4%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>67.9</td>
+                            <td>+4.715</td>
+                            <td>87.5%</td>
+                            <td>39.4</td>
+                            <td>0.02x</td>
+                        </tr>
+
+                        <tr>
+                            <td>11</td>
+                            <td class="symbol">HINDUNILVR</td>
+                            <td class="price">₹2278.10</td>
+                            <td class="negative">-0.18%</td>
+                            <td class="positive">+0.56%</td>
+                            <td class="price">₹2677.83</td>
+                            <td class="positive">+17.47%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>35.3</td>
+                            <td>+0.136</td>
+                            <td>31.5%</td>
+                            <td>44.1</td>
+                            <td>0.02x</td>
+                        </tr>
+
+                        <tr>
+                            <td>12</td>
+                            <td class="symbol">SBIN</td>
+                            <td class="price">₹967.70</td>
+                            <td class="negative">-0.13%</td>
+                            <td class="negative">-1.01%</td>
+                            <td class="price">₹1101.80</td>
+                            <td class="positive">+13.79%</td>
+                            <td>87.9%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>51.1</td>
+                            <td>-0.419</td>
+                            <td>52.4%</td>
+                            <td>30.4</td>
+                            <td>0.04x</td>
+                        </tr>
+
+                        <tr>
+                            <td>13</td>
+                            <td class="symbol">BHARTIARTL</td>
+                            <td class="price">₹2115.50</td>
+                            <td class="negative">-0.39%</td>
+                            <td class="positive">+1.12%</td>
+                            <td class="price">₹2468.59</td>
+                            <td class="positive">+16.59%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>52.8</td>
+                            <td>+3.705</td>
+                            <td>71.3%</td>
+                            <td>13.5</td>
+                            <td>0.02x</td>
+                        </tr>
+
+                        <tr>
+                            <td>14</td>
+                            <td class="symbol">DMART</td>
+                            <td class="price">₹3808.90</td>
+                            <td class="positive">+0.23%</td>
+                            <td class="positive">+1.38%</td>
+                            <td class="price">₹4438.55</td>
+                            <td class="positive">+16.50%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>38.1</td>
+                            <td>+4.521</td>
+                            <td>28.0%</td>
+                            <td>43.6</td>
+                            <td>0.07x</td>
+                        </tr>
+
+                        <tr>
+                            <td>15</td>
+                            <td class="symbol">TITAN</td>
+                            <td class="price">₹3922.00</td>
+                            <td class="positive">+0.32%</td>
+                            <td class="positive">+0.07%</td>
+                            <td class="price">₹4417.67</td>
+                            <td class="positive">+12.53%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>58.5</td>
+                            <td>+3.094</td>
+                            <td>73.0%</td>
+                            <td>13.3</td>
+                            <td>0.05x</td>
+                        </tr>
+
+                        <tr>
+                            <td>16</td>
+                            <td class="symbol">NESTLEIND</td>
+                            <td class="price">₹1254.30</td>
+                            <td class="negative">-0.43%</td>
+                            <td class="positive">+1.69%</td>
+                            <td class="price">₹1442.55</td>
+                            <td class="positive">+14.85%</td>
+                            <td>86.6%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>52.6</td>
+                            <td>+4.187</td>
+                            <td>69.7%</td>
+                            <td>16.1</td>
+                            <td>0.05x</td>
+                        </tr>
+
+                        <tr>
+                            <td>17</td>
+                            <td class="symbol">TATASTEEL</td>
+                            <td class="price">₹168.92</td>
+                            <td class="negative">-0.68%</td>
+                            <td class="positive">+0.48%</td>
+                            <td class="price">₹196.99</td>
+                            <td class="positive">+16.42%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>47.9</td>
+                            <td>+0.613</td>
+                            <td>58.2%</td>
+                            <td>14.2</td>
+                            <td>0.06x</td>
+                        </tr>
+
+                        <tr>
+                            <td>18</td>
+                            <td class="symbol">CIPLA</td>
+                            <td class="price">₹1503.40</td>
+                            <td class="positive">+0.47%</td>
+                            <td class="positive">+0.30%</td>
+                            <td class="price">₹1780.78</td>
+                            <td class="positive">+18.40%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>46.0</td>
+                            <td>+0.800</td>
+                            <td>39.5%</td>
+                            <td>34.1</td>
+                            <td>0.10x</td>
+                        </tr>
+
+                        <tr>
+                            <td>19</td>
+                            <td class="symbol">BRITANNIA</td>
+                            <td class="price">₹6028.50</td>
+                            <td class="negative">-0.02%</td>
+                            <td class="negative">-0.20%</td>
+                            <td class="price">₹7118.59</td>
+                            <td class="positive">+17.96%</td>
+                            <td>94.9%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>56.0</td>
+                            <td>+10.225</td>
+                            <td>68.2%</td>
+                            <td>19.7</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>20</td>
+                            <td class="symbol">TATACONSUM</td>
+                            <td class="price">₹1174.60</td>
+                            <td class="negative">-0.39%</td>
+                            <td class="positive">+0.26%</td>
+                            <td class="price">₹1402.48</td>
+                            <td class="positive">+19.26%</td>
+                            <td>90.2%</td>
+                            <td class="score score-high">80</td>
+                            <td><span class="signal strong-buy">Strong Buy</span></td>
+                            <td>53.0</td>
+                            <td>+2.854</td>
+                            <td>69.6%</td>
+                            <td>14.0</td>
+                            <td>0.02x</td>
+                        </tr>
+
+                        <tr>
+                            <td>21</td>
+                            <td class="symbol">ITC</td>
+                            <td class="price">₹405.30</td>
+                            <td class="negative">-0.32%</td>
+                            <td class="positive">+1.22%</td>
+                            <td class="price">₹475.46</td>
+                            <td class="positive">+17.21%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">75</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>52.1</td>
+                            <td>+0.942</td>
+                            <td>80.4%</td>
+                            <td>20.6</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>22</td>
+                            <td class="symbol">GRASIM</td>
+                            <td class="price">₹2831.70</td>
+                            <td class="positive">+0.17%</td>
+                            <td class="positive">+0.86%</td>
+                            <td class="price">₹3316.68</td>
+                            <td class="positive">+17.11%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">75</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>60.6</td>
+                            <td>+9.012</td>
+                            <td>81.2%</td>
+                            <td>24.0</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>23</td>
+                            <td class="symbol">HINDALCO</td>
+                            <td class="price">₹865.85</td>
+                            <td class="positive">+0.16%</td>
+                            <td class="positive">+1.07%</td>
+                            <td class="price">₹1012.07</td>
+                            <td class="positive">+16.79%</td>
+                            <td>83.3%</td>
+                            <td class="score score-high">75</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>66.4</td>
+                            <td>+3.859</td>
+                            <td>85.7%</td>
+                            <td>22.8</td>
+                            <td>0.08x</td>
+                        </tr>
+
+                        <tr>
+                            <td>24</td>
+                            <td class="symbol">HDFCBANK</td>
+                            <td class="price">₹995.00</td>
+                            <td class="negative">-0.22%</td>
+                            <td class="positive">+1.56%</td>
+                            <td class="price">₹1188.74</td>
+                            <td class="positive">+19.51%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>50.2</td>
+                            <td>+0.036</td>
+                            <td>48.5%</td>
+                            <td>12.6</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>25</td>
+                            <td class="symbol">LT</td>
+                            <td class="price">₹4047.60</td>
+                            <td class="negative">-0.15%</td>
+                            <td class="positive">+0.41%</td>
+                            <td class="price">₹4742.66</td>
+                            <td class="positive">+17.16%</td>
+                            <td>82.0%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>52.9</td>
+                            <td>-1.599</td>
+                            <td>55.5%</td>
+                            <td>27.1</td>
+                            <td>0.04x</td>
+                        </tr>
+
+                        <tr>
+                            <td>26</td>
+                            <td class="symbol">ULTRACEMCO</td>
+                            <td class="price">₹11769.00</td>
+                            <td class="positive">+0.04%</td>
+                            <td class="positive">+2.69%</td>
+                            <td class="price">₹12638.29</td>
+                            <td class="positive">+7.35%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>56.4</td>
+                            <td>+37.246</td>
+                            <td>89.4%</td>
+                            <td>14.0</td>
+                            <td>0.10x</td>
+                        </tr>
+
+                        <tr>
+                            <td>27</td>
+                            <td class="symbol">MARUTI</td>
+                            <td class="price">₹16647.00</td>
+                            <td class="negative">-0.34%</td>
+                            <td class="positive">+1.95%</td>
+                            <td class="price">₹19283.78</td>
+                            <td class="positive">+15.64%</td>
+                            <td>85.3%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>62.1</td>
+                            <td>+39.706</td>
+                            <td>86.6%</td>
+                            <td>19.3</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>28</td>
+                            <td class="symbol">BAJFINANCE</td>
+                            <td class="price">₹1004.00</td>
+                            <td class="negative">-0.76%</td>
+                            <td class="positive">+0.37%</td>
+                            <td class="price">₹1146.91</td>
+                            <td class="positive">+14.14%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>43.7</td>
+                            <td>+0.753</td>
+                            <td>26.8%</td>
+                            <td>15.0</td>
+                            <td>0.18x</td>
+                        </tr>
+
+                        <tr>
+                            <td>29</td>
+                            <td class="symbol">ONGC</td>
+                            <td class="price">₹234.30</td>
+                            <td class="positive">+0.23%</td>
+                            <td class="positive">+0.99%</td>
+                            <td class="price">₹278.46</td>
+                            <td class="positive">+18.93%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>38.3</td>
+                            <td>-0.047</td>
+                            <td>29.3%</td>
+                            <td>32.3</td>
+                            <td>0.04x</td>
+                        </tr>
+
+                        <tr>
+                            <td>30</td>
+                            <td class="symbol">TECHM</td>
+                            <td class="price">₹1627.00</td>
+                            <td class="negative">-0.28%</td>
+                            <td class="positive">+1.33%</td>
+                            <td class="price">₹1877.90</td>
+                            <td class="positive">+15.29%</td>
+                            <td>88.7%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>70.4</td>
+                            <td>+2.488</td>
+                            <td>82.9%</td>
+                            <td>37.1</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>31</td>
+                            <td class="symbol">DIVISLAB</td>
+                            <td class="price">₹6530.00</td>
+                            <td class="positive">+0.52%</td>
+                            <td class="positive">+2.35%</td>
+                            <td class="price">₹7798.31</td>
+                            <td class="positive">+19.31%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>56.9</td>
+                            <td>+23.293</td>
+                            <td>87.7%</td>
+                            <td>12.7</td>
+                            <td>0.05x</td>
+                        </tr>
+
+                        <tr>
+                            <td>32</td>
+                            <td class="symbol">BAJAJ-AUTO</td>
+                            <td class="price">₹9154.00</td>
+                            <td class="negative">-0.17%</td>
+                            <td class="positive">+3.66%</td>
+                            <td class="price">₹10136.81</td>
+                            <td class="positive">+10.79%</td>
+                            <td>95.0%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>57.0</td>
+                            <td>+16.976</td>
+                            <td>83.5%</td>
+                            <td>11.6</td>
+                            <td>0.04x</td>
+                        </tr>
+
+                        <tr>
+                            <td>33</td>
+                            <td class="symbol">SBILIFE</td>
+                            <td class="price">₹2020.00</td>
+                            <td class="negative">-0.27%</td>
+                            <td class="positive">+0.28%</td>
+                            <td class="price">₹2333.97</td>
+                            <td class="positive">+15.34%</td>
+                            <td>80.5%</td>
+                            <td class="score score-high">70</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>54.5</td>
+                            <td>-1.297</td>
+                            <td>61.5%</td>
+                            <td>32.8</td>
+                            <td>0.04x</td>
+                        </tr>
+
+                        <tr>
+                            <td>34</td>
+                            <td class="symbol">HCLTECH</td>
+                            <td class="price">₹1669.20</td>
+                            <td class="negative">-0.33%</td>
+                            <td class="positive">+0.47%</td>
+                            <td class="price">₹1911.09</td>
+                            <td class="positive">+14.48%</td>
+                            <td>83.8%</td>
+                            <td class="score score-medium">65</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>57.1</td>
+                            <td>-2.919</td>
+                            <td>61.3%</td>
+                            <td>21.3</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>35</td>
+                            <td class="symbol">UPL</td>
+                            <td class="price">₹779.40</td>
+                            <td class="positive">+0.87%</td>
+                            <td class="positive">+4.70%</td>
+                            <td class="price">₹925.52</td>
+                            <td class="positive">+18.64%</td>
+                            <td>87.2%</td>
+                            <td class="score score-medium">65</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>63.1</td>
+                            <td>+2.346</td>
+                            <td>96.3%</td>
+                            <td>23.9</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>36</td>
+                            <td class="symbol">KOTAKBANK</td>
+                            <td class="price">₹2162.60</td>
+                            <td class="negative">-0.05%</td>
+                            <td class="negative">-0.09%</td>
+                            <td class="price">₹2465.54</td>
+                            <td class="positive">+13.84%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">60</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>56.6</td>
+                            <td>-0.826</td>
+                            <td>60.6%</td>
+                            <td>17.4</td>
+                            <td>0.02x</td>
+                        </tr>
+
+                        <tr>
+                            <td>37</td>
+                            <td class="symbol">ASIANPAINT</td>
+                            <td class="price">₹2782.20</td>
+                            <td class="negative">-0.12%</td>
+                            <td class="positive">+0.82%</td>
+                            <td class="price">₹3187.86</td>
+                            <td class="positive">+14.63%</td>
+                            <td>74.7%</td>
+                            <td class="score score-medium">60</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>46.8</td>
+                            <td>-13.084</td>
+                            <td>30.8%</td>
+                            <td>27.4</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>38</td>
+                            <td class="symbol">EICHERMOT</td>
+                            <td class="price">₹7351.50</td>
+                            <td class="positive">+0.53%</td>
+                            <td class="positive">+3.45%</td>
+                            <td class="price">₹7591.35</td>
+                            <td class="positive">+3.19%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">60</td>
+                            <td><span class="signal buy">Buy</span></td>
+                            <td>64.0</td>
+                            <td>+12.415</td>
+                            <td>99.1%</td>
+                            <td>14.8</td>
+                            <td>0.07x</td>
+                        </tr>
+
+                        <tr>
+                            <td>39</td>
+                            <td class="symbol">COALINDIA</td>
+                            <td class="price">₹402.35</td>
+                            <td class="positive">+0.49%</td>
+                            <td class="positive">+4.57%</td>
+                            <td class="price">₹474.05</td>
+                            <td class="positive">+16.50%</td>
+                            <td>81.1%</td>
+                            <td class="score score-medium">55</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>74.6</td>
+                            <td>+2.233</td>
+                            <td>119.9%</td>
+                            <td>23.1</td>
+                            <td>3.53x</td>
+                        </tr>
+
+                        <tr>
+                            <td>40</td>
+                            <td class="symbol">JSWSTEEL</td>
+                            <td class="price">₹1086.60</td>
+                            <td class="negative">-0.43%</td>
+                            <td class="positive">+0.41%</td>
+                            <td class="price">₹1231.16</td>
+                            <td class="positive">+13.01%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">55</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>38.7</td>
+                            <td>-0.859</td>
+                            <td>26.4%</td>
+                            <td>24.1</td>
+                            <td>0.04x</td>
+                        </tr>
+
+                        <tr>
+                            <td>41</td>
+                            <td class="symbol">INDUSINDBK</td>
+                            <td class="price">₹847.35</td>
+                            <td class="negative">-0.08%</td>
+                            <td class="positive">+1.49%</td>
+                            <td class="price">₹1001.28</td>
+                            <td class="positive">+18.47%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">55</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>53.3</td>
+                            <td>-1.316</td>
+                            <td>49.8%</td>
+                            <td>20.6</td>
+                            <td>0.17x</td>
+                        </tr>
+
+                        <tr>
+                            <td>42</td>
+                            <td class="symbol">ICICIBANK</td>
+                            <td class="price">₹1355.50</td>
+                            <td class="negative">-0.32%</td>
+                            <td class="negative">-0.10%</td>
+                            <td class="price">₹1610.83</td>
+                            <td class="positive">+18.82%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">50</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>43.6</td>
+                            <td>-1.636</td>
+                            <td>21.7%</td>
+                            <td>17.6</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>43</td>
+                            <td class="symbol">AXISBANK</td>
+                            <td class="price">₹1223.40</td>
+                            <td class="negative">-0.24%</td>
+                            <td class="negative">-0.52%</td>
+                            <td class="price">₹1454.67</td>
+                            <td class="positive">+18.77%</td>
+                            <td>82.1%</td>
+                            <td class="score score-medium">50</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>37.3</td>
+                            <td>-5.497</td>
+                            <td>17.2%</td>
+                            <td>28.1</td>
+                            <td>0.05x</td>
+                        </tr>
+
+                        <tr>
+                            <td>44</td>
+                            <td class="symbol">BAJAJFINSV</td>
+                            <td class="price">₹2031.60</td>
+                            <td class="negative">-0.20%</td>
+                            <td class="positive">+0.26%</td>
+                            <td class="price">₹2356.53</td>
+                            <td class="positive">+16.00%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">50</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>42.9</td>
+                            <td>-0.913</td>
+                            <td>20.3%</td>
+                            <td>16.4</td>
+                            <td>0.12x</td>
+                        </tr>
+
+                        <tr>
+                            <td>45</td>
+                            <td class="symbol">HEROMOTOCO</td>
+                            <td class="price">₹5698.00</td>
+                            <td class="negative">-0.01%</td>
+                            <td class="negative">-0.88%</td>
+                            <td class="price">₹6435.63</td>
+                            <td class="positive">+12.88%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">50</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>37.9</td>
+                            <td>-55.111</td>
+                            <td>17.3%</td>
+                            <td>33.5</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>46</td>
+                            <td class="symbol">DRREDDY</td>
+                            <td class="price">₹1270.30</td>
+                            <td class="positive">+0.36%</td>
+                            <td class="negative">-0.76%</td>
+                            <td class="price">₹1473.51</td>
+                            <td class="positive">+16.01%</td>
+                            <td>91.0%</td>
+                            <td class="score score-medium">50</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>52.3</td>
+                            <td>-0.802</td>
+                            <td>46.5%</td>
+                            <td>12.3</td>
+                            <td>0.03x</td>
+                        </tr>
+
+                        <tr>
+                            <td>47</td>
+                            <td class="symbol">ADANIPORTS</td>
+                            <td class="price">₹1496.40</td>
+                            <td class="positive">+0.14%</td>
+                            <td class="positive">+0.05%</td>
+                            <td class="price">₹1687.27</td>
+                            <td class="positive">+12.59%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">50</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>50.9</td>
+                            <td>-2.920</td>
+                            <td>36.0%</td>
+                            <td>18.0</td>
+                            <td>0.08x</td>
+                        </tr>
+
+                        <tr>
+                            <td>48</td>
+                            <td class="symbol">LTIM</td>
+                            <td class="price">₹6144.00</td>
+                            <td class="negative">-0.31%</td>
+                            <td class="negative">-1.62%</td>
+                            <td class="price">₹7081.35</td>
+                            <td class="positive">+15.14%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">50</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>52.5</td>
+                            <td>-29.542</td>
+                            <td>17.3%</td>
+                            <td>26.4</td>
+                            <td>0.02x</td>
+                        </tr>
+
+                        <tr>
+                            <td>49</td>
+                            <td class="symbol">SUNPHARMA</td>
+                            <td class="price">₹1720.20</td>
+                            <td class="negative">-0.97%</td>
+                            <td class="negative">-1.47%</td>
+                            <td class="price">₹2053.94</td>
+                            <td class="positive">+19.35%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">40</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>37.8</td>
+                            <td>-10.346</td>
+                            <td>-5.1%</td>
+                            <td>39.3</td>
+                            <td>0.10x</td>
+                        </tr>
+
+                        <tr>
+                            <td>50</td>
+                            <td class="symbol">HDFCLIFE</td>
+                            <td class="price">₹753.05</td>
+                            <td class="negative">-0.30%</td>
+                            <td class="negative">-0.52%</td>
+                            <td class="price">₹880.97</td>
+                            <td class="positive">+16.82%</td>
+                            <td>95.0%</td>
+                            <td class="score score-medium">40</td>
+                            <td><span class="signal hold">Hold</span></td>
+                            <td>44.2</td>
+                            <td>-1.972</td>
+                            <td>13.1%</td>
+                            <td>13.2</td>
+                            <td>0.09x</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="footer">
+                <p><strong>Disclaimer:</strong> This technical analysis and price predictions are for educational purposes only. 
+                Please consult with a financial advisor before making investment decisions.</p>
+                <p>Data source: Yahoo Finance | ML Predictions: Backend API | Indicators: RSI, MACD, Bollinger Bands, Moving Averages, ADX</p>
+            </div>
+        </div>
+    </body>
+    </html>

@@ -76,6 +76,15 @@ export default function StockSearch({ onPrediction, onLoading }: StockSearchProp
     { symbol: 'ETH-USD', name: 'Ethereum' },
     { symbol: 'SOL-USD', name: 'Solana' },
     { symbol: 'ADA-USD', name: 'Cardano' },
+    // Major Forex Pairs
+    { symbol: 'EURUSD=X', name: 'Euro/US Dollar' },
+    { symbol: 'GBPUSD=X', name: 'British Pound/US Dollar' },
+    { symbol: 'USDJPY=X', name: 'US Dollar/Japanese Yen' },
+    { symbol: 'USDCHF=X', name: 'US Dollar/Swiss Franc' },
+    { symbol: 'AUDUSD=X', name: 'Australian Dollar/US Dollar' },
+    { symbol: 'USDCAD=X', name: 'US Dollar/Canadian Dollar' },
+    { symbol: 'NZDUSD=X', name: 'New Zealand Dollar/US Dollar' },
+    { symbol: 'EURGBP=X', name: 'Euro/British Pound' },
     // Indian Indices
     { symbol: '^NSEI', name: 'Nifty 50' },
     { symbol: '^BSESN', name: 'Sensex' },
@@ -84,18 +93,69 @@ export default function StockSearch({ onPrediction, onLoading }: StockSearchProp
     { symbol: 'TCS.NS', name: 'TCS' }
   ], [])
 
+  // Local forex pairs for instant suggestions
+  const forexPairs = useMemo(() => [
+    // Major Pairs
+    { symbol: 'EURUSD=X', name: 'Euro/US Dollar' },
+    { symbol: 'GBPUSD=X', name: 'British Pound/US Dollar' },
+    { symbol: 'USDJPY=X', name: 'US Dollar/Japanese Yen' },
+    { symbol: 'USDCHF=X', name: 'US Dollar/Swiss Franc' },
+    { symbol: 'USDCAD=X', name: 'US Dollar/Canadian Dollar' },
+    { symbol: 'AUDUSD=X', name: 'Australian Dollar/US Dollar' },
+    { symbol: 'NZDUSD=X', name: 'New Zealand Dollar/US Dollar' },
+    
+    // Cross Pairs
+    { symbol: 'EURGBP=X', name: 'Euro/British Pound' },
+    { symbol: 'EURJPY=X', name: 'Euro/Japanese Yen' },
+    { symbol: 'EURCHF=X', name: 'Euro/Swiss Franc' },
+    { symbol: 'GBPJPY=X', name: 'British Pound/Japanese Yen' },
+    { symbol: 'GBPCHF=X', name: 'British Pound/Swiss Franc' },
+    { symbol: 'CHFJPY=X', name: 'Swiss Franc/Japanese Yen' },
+    { symbol: 'AUDJPY=X', name: 'Australian Dollar/Japanese Yen' },
+    { symbol: 'CADJPY=X', name: 'Canadian Dollar/Japanese Yen' },
+    
+    // Emerging Markets
+    { symbol: 'USDINR=X', name: 'US Dollar/Indian Rupee' },
+    { symbol: 'USDCNY=X', name: 'US Dollar/Chinese Yuan' },
+    { symbol: 'USDSGD=X', name: 'US Dollar/Singapore Dollar' },
+    { symbol: 'USDHKD=X', name: 'US Dollar/Hong Kong Dollar' },
+    { symbol: 'USDKRW=X', name: 'US Dollar/South Korean Won' },
+    { symbol: 'USDMXN=X', name: 'US Dollar/Mexican Peso' },
+    { symbol: 'USDBRL=X', name: 'US Dollar/Brazilian Real' },
+    { symbol: 'USDZAR=X', name: 'US Dollar/South African Rand' },
+    { symbol: 'USDTRY=X', name: 'US Dollar/Turkish Lira' },
+    { symbol: 'USDRUB=X', name: 'US Dollar/Russian Ruble' }
+  ], [])
+
   // Optimized search function with useCallback
   const searchSymbols = useCallback(async (searchTerm: string) => {
     if (searchTerm.length > 1) {
       setSearchLoading(true)
+      
+      // First, check for local forex matches
+      const localForexMatches = forexPairs.filter(pair => 
+        pair.symbol.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        pair.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        pair.symbol.replace('=X', '').toLowerCase().includes(searchTerm.toLowerCase())
+      )
+      
       try {
         const response = await axios.get(`${API_BASE_URL}/search/${searchTerm}`, {
           timeout: 5000 // Add timeout for better UX
         })
         
         // Ensure we have results and deduplicate them
-        const results = response.data.results || []
-        const uniqueResults = results.filter((result: SearchResult, index: number, self: SearchResult[]) => 
+        const apiResults = response.data.results || []
+        
+        // Combine local forex matches with API results, prioritizing forex
+        const combinedResults = [
+          ...localForexMatches,
+          ...apiResults.filter((result: SearchResult) => 
+            !localForexMatches.some(forex => forex.symbol === result.symbol)
+          )
+        ]
+        
+        const uniqueResults = combinedResults.filter((result: SearchResult, index: number, self: SearchResult[]) => 
           index === self.findIndex(r => r.symbol === result.symbol)
         )
         
@@ -103,8 +163,9 @@ export default function StockSearch({ onPrediction, onLoading }: StockSearchProp
         setShowResults(uniqueResults.length > 0)
       } catch (err) {
         console.error('Search error:', err)
-        setSearchResults([])
-        setShowResults(false)
+        // If API fails, still show local forex matches
+        setSearchResults(localForexMatches)
+        setShowResults(localForexMatches.length > 0)
       } finally {
         setSearchLoading(false)
       }
@@ -113,7 +174,7 @@ export default function StockSearch({ onPrediction, onLoading }: StockSearchProp
       setShowResults(false)
       setSearchLoading(false)
     }
-  }, [])
+  }, [forexPairs])
 
   // Effect for debounced search
   useEffect(() => {
@@ -245,7 +306,7 @@ export default function StockSearch({ onPrediction, onLoading }: StockSearchProp
             type="text"
             value={symbol}
             onChange={(e) => setSymbol(e.target.value)}
-            placeholder="Enter symbol (AAPL, BTC-USD, RELIANCE.NS...)"
+            placeholder="Enter symbol (AAPL, BTC-USD, EURUSD=X, RELIANCE.NS...)"
             className="w-full px-4 py-2.5 pl-10 pr-10 bg-white/15 backdrop-blur-md border border-white/30 rounded-lg text-white placeholder-white/70 focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 outline-none transition-all duration-300 text-sm"
             onKeyPress={(e) => e.key === 'Enter' && handlePredict()}
             onFocus={() => {
@@ -292,6 +353,8 @@ export default function StockSearch({ onPrediction, onLoading }: StockSearchProp
             onChange={(e) => setInterval(e.target.value)}
             className="w-full p-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-white focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 outline-none transition-all duration-300 cursor-pointer appearance-none text-sm"
           >
+            <option value="5m" className="bg-gray-900 text-white">⚡ 5 Minutes - High-Frequency Scalping</option>
+            <option value="15m" className="bg-gray-900 text-white">🔥 15 Minutes - Scalping & Quick Trades</option>
             <option value="1h" className="bg-gray-900 text-white">⚡ 1 Hour - Scalping & Day Trading</option>
             <option value="1d" className="bg-gray-900 text-white">📈 1 Day - Swing Trading</option>
             <option value="1wk" className="bg-gray-900 text-white">📊 1 Week - Position Trading</option>

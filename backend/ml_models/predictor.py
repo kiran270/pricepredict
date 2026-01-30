@@ -14,6 +14,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 from utils.target_price_calculator import TargetPriceCalculator
+from utils.improved_target_calculator import ImprovedTargetCalculator
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +26,7 @@ class StockPredictor:
         self.cache_ttl = 60   # 1 minute cache for faster updates
         self.executor = ThreadPoolExecutor(max_workers=4)
         self.last_cache_cleanup = time.time()
-        self.target_calculator = TargetPriceCalculator()
+        self.target_calculator = ImprovedTargetCalculator()
         self.feature_columns = {
             # Base features available for all intervals
             'base': [
@@ -497,6 +498,65 @@ class StockPredictor:
         
         return breakdown
 
+    def _classify_traditional_scenario(self, breakdown: dict, indicators: pd.Series, technical_score: int) -> str:
+        """
+        Classify scenario for traditional technical analysis method
+        """
+        try:
+            rsi = indicators.get('RSI', 50)
+            macd = indicators.get('MACD', 0)
+            
+            # Get key breakdown values
+            rsi_score = breakdown.get('rsi', 0)
+            macd_score = breakdown.get('macd', 0)
+            bollinger_score = breakdown.get('bollinger', 0)
+            momentum_score = breakdown.get('momentum', 0)
+            ema_score = breakdown.get('ema', 0)
+            
+            # Score 70+ Analysis
+            if technical_score >= 70:
+                if (rsi < 35 and rsi_score >= 6) or (bollinger_score >= 4):
+                    return "Yet to Rally"
+                elif (momentum_score >= 4 and ema_score >= 5) or (macd_score >= 5):
+                    return "Already Rallying"
+                else:
+                    return "Strong Bullish"
+            
+            # Score 60-69 Analysis  
+            elif technical_score >= 60:
+                if rsi_score >= 4 and macd_score >= 4:
+                    return "Early Recovery"
+                elif abs(rsi_score) <= 3 and abs(macd_score) <= 3:
+                    return "Mixed Signals"
+                else:
+                    return "Consolidation"
+            
+            # Score 50-59 Analysis
+            elif technical_score >= 50:
+                return "Neutral"
+            
+            # Score 30-49 Analysis
+            elif technical_score >= 30:
+                if rsi < 30 and rsi_score >= 6:
+                    return "Oversold Bounce"
+                elif momentum_score <= -2 or macd_score <= -2:
+                    return "Falling Knife"
+                else:
+                    return "Weak Bearish"
+            
+            # Score <30 Analysis
+            else:
+                if rsi < 25 and bollinger_score >= 4:
+                    return "Deep Oversold"
+                elif momentum_score <= -4 or (macd_score <= -5 and ema_score <= -5):
+                    return "Active Downtrend"
+                else:
+                    return "High Risk"
+                    
+        except Exception as e:
+            logger.error(f"Error classifying traditional scenario: {e}")
+            return "Unknown"
+
     def _add_swing_trading_features(self, features: pd.DataFrame) -> None:
         """
         Add advanced swing trading specific features
@@ -628,7 +688,25 @@ class StockPredictor:
         """
         Add features specific to the time interval being predicted
         """
-        if interval == "1h":
+        if interval in ["5m", "15m"]:
+            # Sub-hourly features for scalping/high-frequency trading
+            # Very short-term momentum
+            for period in [3, 6, 12]:  # 15min, 30min, 1hour for 5m; 45min, 1.5h, 3h for 15m
+                features[f'Scalp_Momentum_{period}p'] = features['Close'].pct_change(period)
+                features[f'Scalp_Volume_Change_{period}p'] = features['Volume'].pct_change(period)
+            
+            # Ultra-short volatility
+            features['Scalp_Volatility'] = features['Close'].rolling(20).std()  # Recent volatility
+            
+            # Minute-level support/resistance
+            features[f'Support_{interval}'] = features['Low'].rolling(10).min()
+            features[f'Resistance_{interval}'] = features['High'].rolling(10).max()
+            
+            # Price action patterns for scalping
+            features['Recent_High_Break'] = (features['Close'] > features['High'].rolling(5).max().shift(1)).astype(int)
+            features['Recent_Low_Break'] = (features['Close'] < features['Low'].rolling(5).min().shift(1)).astype(int)
+            
+        elif interval == "1h":
             # Hourly-specific features for intraday trading
             # Short-term momentum (last few hours)
             for period in [2, 4, 6]:
@@ -701,7 +779,15 @@ class StockPredictor:
         
         # Common interval-agnostic enhancements
         # Relative position within recent range
-        lookback = 6 if interval == "1h" else 20 if interval == "1d" else 12
+        if interval in ["5m", "15m"]:
+            lookback = 10  # Very short lookback for scalping
+        elif interval == "1h":
+            lookback = 6
+        elif interval == "1d":
+            lookback = 20
+        else:
+            lookback = 12
+            
         recent_high = features['High'].rolling(lookback).max()
         recent_low = features['Low'].rolling(lookback).min()
         features[f'Position_In_Range_{interval}'] = (features['Close'] - recent_low) / (recent_high - recent_low + 1e-8)
@@ -988,7 +1074,10 @@ class StockPredictor:
         
         # Target variables - adjust shift based on prediction timeframe
         # Interval-specific target creation
-        if interval == "1h":
+        if interval in ["5m", "15m"]:
+            shift_periods = 1  # Predict next 5m/15m candle
+            prediction_horizon = f"Next {interval.upper()} Candle"
+        elif interval == "1h":
             shift_periods = 1  # Predict next hour
             prediction_horizon = "1 Hour"
         elif interval == "1d":
@@ -1322,7 +1411,9 @@ class StockPredictor:
             logger.info(f"Final direction: {direction} with base confidence: {base_confidence:.3f} for {symbol}")
             
             # Adjust confidence based on interval (shorter intervals are inherently less predictable)
-            if interval == "1h":
+            if interval in ["5m", "15m"]:
+                confidence = base_confidence * 0.75  # Lower confidence for very short intervals
+            elif interval == "1h":
                 confidence = base_confidence * 0.85  # Reduce confidence for hourly predictions
             elif interval == "1d":
                 confidence = base_confidence * 1.0   # Normal confidence for daily
@@ -1388,7 +1479,15 @@ class StockPredictor:
             final_raw_change = adjusted_change * symbol_variation
             
             # Set realistic bounds that allow for natural variation
-            if interval == "1h":
+            if interval in ["5m", "15m"]:
+                # Very short intervals: Most moves should be 0.1% to 1%, with rare moves up to 2%
+                if final_raw_change < 0.001:
+                    final_change_pct = random.uniform(0.001, 0.003)  # 0.1% to 0.3%
+                elif final_raw_change > 0.015:
+                    final_change_pct = random.uniform(0.008, 0.02)   # 0.8% to 2% for strong signals
+                else:
+                    final_change_pct = final_raw_change
+            elif interval == "1h":
                 # Hourly: Most moves should be 0.2% to 3%, with rare moves up to 5%
                 if final_raw_change < 0.002:
                     final_change_pct = random.uniform(0.002, 0.008)  # 0.2% to 0.8%
@@ -1431,7 +1530,11 @@ class StockPredictor:
             swing_signals = self._get_swing_trading_signals(features)
             
             # Determine prediction timeframe description
-            if interval == "1h":
+            if interval == "5m":
+                prediction_timeframe = "Next 5 Minutes"
+            elif interval == "15m":
+                prediction_timeframe = "Next 15 Minutes"
+            elif interval == "1h":
                 prediction_timeframe = "Next Hour"
             elif interval == "1d":
                 prediction_timeframe = "Next Trading Day"
@@ -1441,7 +1544,15 @@ class StockPredictor:
                 prediction_timeframe = "Next Period"
             
             # Add interval-specific trading recommendations
-            if interval == "1h":
+            if interval in ["5m", "15m"]:
+                trading_strategy = {
+                    "type": "Scalping/High-Frequency Trading",
+                    "hold_time": "Minutes",
+                    "risk_level": "Very High",
+                    "recommended_stop_loss": "0.2-0.5%",
+                    "recommended_take_profit": "0.3-1%"
+                }
+            elif interval == "1h":
                 trading_strategy = {
                     "type": "Scalping/Day Trading",
                     "hold_time": "Minutes to Hours",
@@ -1588,10 +1699,14 @@ class StockPredictor:
             score_breakdown = self._calculate_score_breakdown(latest_indicators)
             technical_score = sum(score_breakdown.values())
             
+            # Classify scenario
+            scenario = self._classify_traditional_scenario(score_breakdown, latest_indicators, technical_score)
+            
             # Calculate trading metrics
             trading_metrics = {
                 "technicalScore": max(0, min(100, technical_score)),  # Clamp between 0-100
                 "scoreBreakdown": score_breakdown,
+                "scenario": scenario,
                 "riskLevel": "High" if technical_score < 30 else "Medium" if technical_score < 70 else "Low",
                 "positionSize": min(0.1, max(0.02, technical_score / 1000)),  # 2-10% based on score
                 "stopLoss": 0.05 if technical_score < 50 else 0.03,  # 3-5% stop loss
@@ -1606,8 +1721,8 @@ class StockPredictor:
                 logger.info(f"Predicted price: {predicted_price}")
                 logger.info(f"Direction probability: {direction_prob:.3f}")
                 
-                target_prices = self.target_calculator.calculate_target_prices(
-                    stock_data, indicators, direction, confidence
+                target_prices = self.target_calculator.calculate_enhanced_targets(
+                    stock_data, indicators, direction, confidence, predicted_price
                 )
                 logger.info(f"Target prices calculated successfully: {target_prices is not None}")
                 if target_prices:

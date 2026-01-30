@@ -1,0 +1,553 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nifty 50 - API Data Extract</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                margin: 20px;
+                background-color: #f5f5f5;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                overflow: hidden;
+            }
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 30px;
+                text-align: center;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 2.2em;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 0;
+            }
+            th, td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #e9ecef;
+            }
+            th {
+                background-color: #f8f9fa;
+                font-weight: 600;
+                color: #495057;
+                position: sticky;
+                top: 0;
+            }
+            tr:hover {
+                background-color: #f8f9fa;
+            }
+            .symbol {
+                font-weight: bold;
+                color: #495057;
+            }
+            .up {
+                color: #28a745;
+                font-weight: bold;
+            }
+            .down {
+                color: #dc3545;
+                font-weight: bold;
+            }
+            .score-high {
+                color: #28a745;
+                font-weight: bold;
+            }
+            .score-medium {
+                color: #ffc107;
+                font-weight: bold;
+            }
+            .score-low {
+                color: #dc3545;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Nifty 50 API Data Extract</h1>
+                <p>Generated on December 26, 2025 at 10:03 AM</p>
+                <p>Fields: Technical Score | Direction | Current Price | Conservative Target | Conservative Probability</p>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Technical Score</th>
+                        <th>Direction</th>
+                        <th>Current Price (₹)</th>
+                        <th>Conservative Price (₹)</th>
+                        <th>Conservative Probability (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td class="symbol">RELIANCE</td>
+                        <td class="score-medium">57</td>
+                        <td class="up">UP</td>
+                        <td>₹1556.60</td>
+                        <td>₹1581.30</td>
+                        <td>71.6%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">TCS</td>
+                        <td class="score-medium">42</td>
+                        <td class="up">UP</td>
+                        <td>₹3307.30</td>
+                        <td>₹3322.35</td>
+                        <td>71.2%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">HDFCBANK</td>
+                        <td class="score-medium">50</td>
+                        <td class="up">UP</td>
+                        <td>₹994.70</td>
+                        <td>₹1008.84</td>
+                        <td>73.7%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">INFY</td>
+                        <td class="score-medium">59</td>
+                        <td class="up">UP</td>
+                        <td>₹1665.50</td>
+                        <td>₹1718.23</td>
+                        <td>74.2%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">HINDUNILVR</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹2279.50</td>
+                        <td>₹2336.13</td>
+                        <td>72.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">ICICIBANK</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹1355.70</td>
+                        <td>₹1362.49</td>
+                        <td>71.5%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">KOTAKBANK</td>
+                        <td class="score-medium">57</td>
+                        <td class="up">UP</td>
+                        <td>₹2165.70</td>
+                        <td>₹2199.96</td>
+                        <td>76.1%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">SBIN</td>
+                        <td class="score-medium">63</td>
+                        <td class="up">UP</td>
+                        <td>₹968.25</td>
+                        <td>₹984.63</td>
+                        <td>72.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">BHARTIARTL</td>
+                        <td class="score-medium">61</td>
+                        <td class="up">UP</td>
+                        <td>₹2117.40</td>
+                        <td>₹2164.97</td>
+                        <td>75.2%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">ASIANPAINT</td>
+                        <td class="score-high">83</td>
+                        <td class="up">UP</td>
+                        <td>₹2781.10</td>
+                        <td>₹2891.23</td>
+                        <td>72.5%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">ITC</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹405.65</td>
+                        <td>₹407.44</td>
+                        <td>71.1%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">AXISBANK</td>
+                        <td class="score-medium">62</td>
+                        <td class="up">UP</td>
+                        <td>₹1224.80</td>
+                        <td>₹1237.64</td>
+                        <td>73.9%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">LT</td>
+                        <td class="score-medium">56</td>
+                        <td class="up">UP</td>
+                        <td>₹4048.00</td>
+                        <td>₹4062.60</td>
+                        <td>71.7%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">DMART</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹3810.00</td>
+                        <td>₹3892.08</td>
+                        <td>73.8%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">SUNPHARMA</td>
+                        <td class="score-high">76</td>
+                        <td class="up">UP</td>
+                        <td>₹1720.90</td>
+                        <td>₹1721.83</td>
+                        <td>76.4%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">ULTRACEMCO</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹11773.00</td>
+                        <td>₹11876.46</td>
+                        <td>71.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">TITAN</td>
+                        <td class="score-medium">48</td>
+                        <td class="up">UP</td>
+                        <td>₹3925.70</td>
+                        <td>₹3956.00</td>
+                        <td>72.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">NESTLEIND</td>
+                        <td class="score-medium">49</td>
+                        <td class="up">UP</td>
+                        <td>₹1256.00</td>
+                        <td>₹1285.65</td>
+                        <td>72.2%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">WIPRO</td>
+                        <td class="score-low">37</td>
+                        <td class="up">UP</td>
+                        <td>₹267.36</td>
+                        <td>₹274.90</td>
+                        <td>73.7%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">MARUTI</td>
+                        <td class="score-medium">64</td>
+                        <td class="up">UP</td>
+                        <td>₹16675.00</td>
+                        <td>₹16720.00</td>
+                        <td>72.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">NTPC</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹323.15</td>
+                        <td>₹327.79</td>
+                        <td>71.4%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">POWERGRID</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹268.70</td>
+                        <td>₹274.83</td>
+                        <td>71.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">BAJFINANCE</td>
+                        <td class="score-low">34</td>
+                        <td class="up">UP</td>
+                        <td>₹1004.80</td>
+                        <td>₹1036.00</td>
+                        <td>73.5%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">HCLTECH</td>
+                        <td class="score-medium">55</td>
+                        <td class="up">UP</td>
+                        <td>₹1669.30</td>
+                        <td>₹1675.99</td>
+                        <td>70.6%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">ONGC</td>
+                        <td class="score-low">24</td>
+                        <td class="up">UP</td>
+                        <td>₹234.14</td>
+                        <td>₹235.46</td>
+                        <td>71.1%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">COALINDIA</td>
+                        <td class="score-medium">66</td>
+                        <td class="up">UP</td>
+                        <td>₹406.90</td>
+                        <td>₹408.59</td>
+                        <td>75.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">TATASTEEL</td>
+                        <td class="score-low">28</td>
+                        <td class="up">UP</td>
+                        <td>₹169.21</td>
+                        <td>₹169.49</td>
+                        <td>73.7%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">GRASIM</td>
+                        <td class="score-medium">42</td>
+                        <td class="up">UP</td>
+                        <td>₹2832.10</td>
+                        <td>₹2834.69</td>
+                        <td>73.9%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">ADANIENT</td>
+                        <td class="score-low">0</td>
+                        <td class="up">UP</td>
+                        <td>₹2245.90</td>
+                        <td>₹2313.64</td>
+                        <td>72.4%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">JSWSTEEL</td>
+                        <td class="score-low">21</td>
+                        <td class="up">UP</td>
+                        <td>₹1089.40</td>
+                        <td>₹1115.15</td>
+                        <td>71.1%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">HINDALCO</td>
+                        <td class="score-medium">62</td>
+                        <td class="up">UP</td>
+                        <td>₹866.60</td>
+                        <td>₹882.30</td>
+                        <td>71.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">INDUSINDBK</td>
+                        <td class="score-medium">62</td>
+                        <td class="up">UP</td>
+                        <td>₹845.15</td>
+                        <td>₹863.50</td>
+                        <td>73.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">BAJAJFINSV</td>
+                        <td class="score-low">26</td>
+                        <td class="up">UP</td>
+                        <td>₹2031.50</td>
+                        <td>₹2043.84</td>
+                        <td>71.7%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">HEROMOTOCO</td>
+                        <td class="score-medium">43</td>
+                        <td class="up">UP</td>
+                        <td>₹5701.50</td>
+                        <td>₹5717.00</td>
+                        <td>73.6%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">CIPLA</td>
+                        <td class="score-low">8</td>
+                        <td class="up">UP</td>
+                        <td>₹1504.10</td>
+                        <td>₹1505.75</td>
+                        <td>71.2%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">EICHERMOT</td>
+                        <td class="score-high">70</td>
+                        <td class="up">UP</td>
+                        <td>₹7356.50</td>
+                        <td>₹7360.00</td>
+                        <td>73.2%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">TECHM</td>
+                        <td class="score-medium">62</td>
+                        <td class="up">UP</td>
+                        <td>₹1628.80</td>
+                        <td>₹1664.25</td>
+                        <td>74.0%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">DRREDDY</td>
+                        <td class="score-medium">49</td>
+                        <td class="up">UP</td>
+                        <td>₹1270.20</td>
+                        <td>₹1293.00</td>
+                        <td>75.4%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">BRITANNIA</td>
+                        <td class="score-medium">44</td>
+                        <td class="up">UP</td>
+                        <td>₹6035.00</td>
+                        <td>₹6149.00</td>
+                        <td>73.2%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">APOLLOHOSP</td>
+                        <td class="score-low">6</td>
+                        <td class="up">UP</td>
+                        <td>₹7191.50</td>
+                        <td>₹7202.18</td>
+                        <td>72.9%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">DIVISLAB</td>
+                        <td class="score-medium">58</td>
+                        <td class="up">UP</td>
+                        <td>₹6536.00</td>
+                        <td>₹6669.48</td>
+                        <td>73.4%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">TATACONSUM</td>
+                        <td class="score-high">76</td>
+                        <td class="up">UP</td>
+                        <td>₹1176.00</td>
+                        <td>₹1194.70</td>
+                        <td>75.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">UPL</td>
+                        <td class="score-medium">64</td>
+                        <td class="up">UP</td>
+                        <td>₹780.10</td>
+                        <td>₹786.30</td>
+                        <td>74.8%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">BAJAJ-AUTO</td>
+                        <td class="score-medium">45</td>
+                        <td class="up">UP</td>
+                        <td>₹9149.50</td>
+                        <td>₹9236.50</td>
+                        <td>76.3%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">HDFCLIFE</td>
+                        <td class="score-low">20</td>
+                        <td class="up">UP</td>
+                        <td>₹754.15</td>
+                        <td>₹758.76</td>
+                        <td>70.9%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">SBILIFE</td>
+                        <td class="score-medium">59</td>
+                        <td class="up">UP</td>
+                        <td>₹2023.50</td>
+                        <td>₹2065.08</td>
+                        <td>70.1%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">BPCL</td>
+                        <td class="score-medium">47</td>
+                        <td class="up">UP</td>
+                        <td>₹365.80</td>
+                        <td>₹374.10</td>
+                        <td>69.9%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">TATAMOTORS</td>
+                        <td class="score-low">6</td>
+                        <td class="up">UP</td>
+                        <td>₹359.20</td>
+                        <td>₹372.91</td>
+                        <td>72.8%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">ADANIPORTS</td>
+                        <td class="score-medium">66</td>
+                        <td class="up">UP</td>
+                        <td>₹1498.60</td>
+                        <td>₹1537.71</td>
+                        <td>76.1%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="symbol">LTIM</td>
+                        <td class="score-medium">65</td>
+                        <td class="up">UP</td>
+                        <td>₹6150.00</td>
+                        <td>₹6339.91</td>
+                        <td>75.1%</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </body>
+    </html>
