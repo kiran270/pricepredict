@@ -996,9 +996,6 @@ video {
 .grid-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.grid-cols-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 .grid-cols-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -2712,10 +2709,6 @@ select {
     grid-column: span 6 / span 6;
   }
 
-  .lg\:col-span-9 {
-    grid-column: span 9 / span 9;
-  }
-
   .lg\:max-h-\[700px\] {
     max-height: 700px;
   }
@@ -2757,9 +2750,5 @@ select {
 
   .xl\:col-span-6 {
     grid-column: span 6 / span 6;
-  }
-
-  .xl\:col-span-9 {
-    grid-column: span 9 / span 9;
   }
 }
